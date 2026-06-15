@@ -1,0 +1,18 @@
+[
+  {
+    "id": "ex-1",
+    "title": "Базовые HTML теги",
+    "description": "Выберите правильный закрывающий тег для элемента параграфа.",
+    "type": "multiple-choice",
+    "options": ["</p>", "</div>", "</span>", "</paragraph>"],
+    "correctAnswer": "</p>"
+  },
+  {
+    "id": "ex-2",
+    "title": "Свойства CSS Flexbox",
+    "description": "Какое свойство flexbox выравнивает элементы по главной оси?",
+    "type": "multiple-choice",
+    "options": ["align-items", "justify-content", "flex-direction", "wrap"],
+    "correctAnswer": "justify-content"
+  }
+]

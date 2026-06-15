@@ -1,0 +1,133 @@
+{
+  "tenant_id": "global_demo_school",
+  "module_id": "m_de_a2_einheit1",
+  "module_title": "Einheit 1: Stadtleben - Landleben (Grammatik)",
+  "language_code": "de",
+  "direction": "ltr",
+  "content": {
+    "vocabulary": [
+      {
+        "id": "de_spielplatz_x7b2",
+        "target_clean": "der Spielplatz",
+        "plural_form": "die Spielplätze",
+        "native": "Игровая площадка",
+        "tags": ["noun", "maskulin", "infrastructure"],
+        "drills": ["mcq_target_to_native", "type_native_to_target"]
+      },
+      {
+        "id": "de_bild_f5d9",
+        "target_clean": "das Bild",
+        "plural_form": "die Bilder",
+        "native": "Картина / Изображение",
+        "tags": ["noun", "neutrum", "art"],
+        "drills": ["mcq_target_to_native", "type_native_to_target"]
+      },
+      {
+        "id": "de_mutter_k8m2",
+        "target_clean": "die Mutter",
+        "plural_form": "die Mütter",
+        "native": "Мать",
+        "tags": ["noun", "feminin", "people"],
+        "drills": ["mcq_target_to_native", "type_native_to_target"]
+      },
+      {
+        "id": "de_kind_p4n9",
+        "target_clean": "das Kind",
+        "plural_form": "die Kinder",
+        "native": "Ребенок",
+        "tags": ["noun", "neutrum", "people"],
+        "drills": ["mcq_target_to_native", "type_native_to_target"]
+      },
+      {
+        "id": "de_gross_t2v1",
+        "target_clean": "gross",
+        "secondary_info": "grösser, am grössten",
+        "native": "Большой",
+        "tags": ["adjective", "size"],
+        "drills": ["mcq_target_to_native", "type_native_to_target"]
+      },
+      {
+        "id": "de_schoen_l9q3",
+        "target_clean": "schön",
+        "secondary_info": "schöner, am schönsten",
+        "native": "Красивый",
+        "tags": ["adjective", "opinion"],
+        "drills": ["mcq_target_to_native", "type_native_to_target"]
+      },
+      {
+        "id": "de_zufrieden_w5c8",
+        "target_clean": "zufrieden",
+        "secondary_info": "mit + Dativ",
+        "native": "Довольный",
+        "tags": ["adjective", "emotion"],
+        "drills": ["mcq_target_to_native", "type_native_to_target"]
+      },
+      {
+        "id": "de_begeistert_r1z6",
+        "target_clean": "begeistert",
+        "secondary_info": "von + Dativ",
+        "native": "Восторженный / В восторге",
+        "tags": ["adjective", "emotion"],
+        "drills": ["mcq_target_to_native", "type_native_to_target"]
+      },
+      {
+        "id": "de_werden_y3h7",
+        "target_clean": "werden",
+        "secondary_info": "wird, wurde, ist geworden",
+        "native": "Становиться",
+        "tags": ["verb", "irregular"],
+        "drills": ["mcq_target_to_native", "type_native_to_target"]
+      },
+      {
+        "id": "de_krank_d6j4",
+        "target_clean": "krank",
+        "secondary_info": "Prädikativ",
+        "native": "Больной",
+        "tags": ["adjective", "health"],
+        "drills": ["mcq_target_to_native"]
+      },
+      {
+        "id": "de_fruehling_b8x5",
+        "target_clean": "der Frühling",
+        "plural_form": "die Frühlinge",
+        "native": "Весна",
+        "tags": ["noun", "maskulin", "season"],
+        "drills": ["mcq_target_to_native"]
+      }
+    ],
+    "grammar": [
+      {
+        "id": "g_de_001",
+        "target_sentence_clean": "Kirchner wird schwer krank.",
+        "native": "Кирхнер тяжело заболевает.",
+        "sentence_blocks": ["Kirchner", "wird", "schwer krank."],
+        "tags": ["process_werden", "syntax"],
+        "drills": ["build_from_blocks"]
+      },
+      {
+        "id": "g_de_002",
+        "target_sentence_clean": "Ich finde es sehr gut, dass es hier frisches Gemüse gibt.",
+        "native": "Я считаю, это очень хорошо, что здесь есть свежие овощи.",
+        "sentence_blocks": ["Ich finde es sehr gut,", "dass", "es hier", "frisches Gemüse", "gibt."],
+        "tags": ["subordinate_dass", "verb_end"],
+        "drills": ["build_from_blocks", "type_full_sentence"]
+      },
+      {
+        "id": "g_de_003",
+        "target_sentence_clean": "Ich finde es fantastisch, dass man hier Schachเล่น kann.",
+        "native": "Я считаю фантастическим, что здесь можно играть в шахматы.",
+        "sentence_blocks": ["Ich finde es fantastisch,", "dass", "man hier", "Schach spielen", "kann."],
+        "tags": ["subordinate_dass", "modal_verb_end"],
+        "drills": ["build_from_blocks"]
+      },
+      {
+        "id": "g_de_004",
+        "target_sentence_clean": "Es gefällt mir, dass wir hier draußen sitzen können.",
+        "native": "Мне нравится, что мы можем сидеть здесь на улице.",
+        "sentence_blocks": ["Es gefällt mir,", "dass", "wir hier draußen", "sitzen", "können."],
+        "tags": ["subordinate_dass", "modal_verb_end"],
+        "drills": ["build_from_blocks", "type_full_sentence"]
+      }
+    ]
+  }
+}
