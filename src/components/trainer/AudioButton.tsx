@@ -3,9 +3,14 @@ import React, { useState, useRef, useEffect } from "react";
 interface AudioButtonProps {
   id: string;
   autoPlay?: boolean;
+  size?: "sm" | "lg";
 }
 
-export default function AudioButton({ id, autoPlay = false }: AudioButtonProps) {
+export default function AudioButton({
+  id,
+  autoPlay = false,
+  size = "sm",
+}: AudioButtonProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -62,9 +67,9 @@ export default function AudioButton({ id, autoPlay = false }: AudioButtonProps) 
       onClick={playAudio}
       type="button"
       title="Воспроизвести произношение"
-      className={`p-1.5 rounded-full border border-gray-300 bg-white hover:bg-gray-50 active:scale-95 transition-all flex items-center justify-center cursor-pointer shadow-sm ${
-        isPlaying ? "border-yellow-400 bg-yellow-100/50" : ""
-      }`}
+      className={`rounded-full border border-gray-300 bg-white hover:bg-gray-50 active:scale-95 transition-all flex items-center justify-center cursor-pointer shadow-sm ${
+        size === "lg" ? "p-5 border-2 hover:border-gray-400" : "p-1.5"
+      } ${isPlaying ? "border-yellow-400 bg-yellow-100/50" : ""}`}
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -72,9 +77,9 @@ export default function AudioButton({ id, autoPlay = false }: AudioButtonProps) 
         viewBox="0 0 24 24"
         stroke="currentColor"
         strokeWidth="1"
-        className={`w-4 h-4 transition-colors ${
-          isPlaying ? "text-gray-950" : "text-gray-600 hover:text-gray-900"
-        }`}
+        className={`transition-colors ${
+          size === "lg" ? "w-10 h-10" : "w-4 h-4"
+        } ${isPlaying ? "text-gray-950" : "text-gray-600 hover:text-gray-900"}`}
       >
         <path
           strokeLinecap="round"

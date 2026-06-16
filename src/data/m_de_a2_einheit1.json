@@ -128,6 +128,40 @@
         "tags": ["subordinate_dass", "modal_verb_end"],
         "drills": ["build_from_blocks", "type_full_sentence"]
       }
+    ],
+    "article_drills": [
+      {
+        "id": "ad_001",
+        "sentence_before": "Das ist ",
+        "sentence_after": " Spielplatz.",
+        "correct_answer": "der",
+        "explanation": "Maskulin, Nominativ",
+        "options": ["der", "die", "das", "den", "dem"]
+      },
+      {
+        "id": "ad_002",
+        "sentence_before": "Wir gehen auf ",
+        "sentence_after": " Spielplatz.",
+        "correct_answer": "den",
+        "explanation": "Maskulin, Akkusativ",
+        "options": ["der", "die", "das", "den", "dem"]
+      },
+      {
+        "id": "ad_003",
+        "sentence_before": "Ich spreche mit ",
+        "sentence_after": " Mutter.",
+        "correct_answer": "der",
+        "explanation": "Feminin, Dativ",
+        "options": ["der", "die", "das", "den", "dem"]
+      },
+      {
+        "id": "ad_004",
+        "sentence_before": "Ich sehe ",
+        "sentence_after": " Bild.",
+        "correct_answer": "das",
+        "explanation": "Neutrum, Akkusativ",
+        "options": ["der", "die", "das", "den", "dem"]
+      }
     ]
   }
 }

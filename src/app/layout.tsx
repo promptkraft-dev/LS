@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "LS Образовательная Платформа",
-  description: "Клиентская часть образовательной платформы LS",
+  title: "LS Educational Platform",
+  description: "Teacher Dashboard and Language Trainer",
 };
 
 export default function RootLayout({
@@ -12,9 +13,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ru" className="h-full">
-      <body className="min-h-full flex flex-col font-sans bg-gray-300 text-gray-950 antialiased">
-        <header className="border-b border-gray-400 bg-gray-300">
+    <html lang="en" className="h-full">
+      <body className="min-h-full flex flex-col font-sans bg-gray-150 text-gray-955 antialiased">
+        <header className="border-b border-gray-300 bg-gray-100 shadow-sm">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex h-16 items-center justify-between">
               <div className="flex items-center gap-4">
@@ -22,8 +23,8 @@ export default function RootLayout({
                 <span className="rounded bg-blue-100 px-2 py-0.5 text-xs font-semibold text-blue-800">PWA</span>
               </div>
               <nav className="flex items-center gap-6 text-sm font-medium text-gray-700">
-                <a href="/" className="hover:text-blue-600">Главная</a>
-                <a href="#trainer" className="hover:text-blue-600">Тренажер</a>
+                <Link href="/" className="hover:text-blue-600 transition-colors">Dashboard</Link>
+                <Link href="/trainer" className="hover:text-blue-600 transition-colors">Trainer</Link>
               </nav>
             </div>
           </div>
