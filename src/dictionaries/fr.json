@@ -1,0 +1,48 @@
+{
+  "navigation": {
+    "dashboard": "Tableau de bord",
+    "trainer": "Entraîneur"
+  },
+  "buttons": {
+    "next": "Suivant",
+    "back": "Retour",
+    "check": "Vérifier",
+    "reset": "Réinitialiser",
+    "understand": "Compris",
+    "startAgain": "Recommencer",
+    "goToPractice": "Passer à la pratique",
+    "closeAccess": "Fermer l'accès",
+    "openAccess": "Ouvrir pour le groupe",
+    "addStudent": "Ajouter l'étudiant"
+  },
+  "trainer": {
+    "title": "Apprentissage du vocabulaire (Théorie)",
+    "subtitle": "Prenez connaissance des mots, de leurs formes et de leurs significations :",
+    "listenTitle": "Écoute : Reconnaissance auditive",
+    "listenInstruction": "Écoutez le mot",
+    "listenHint": "Cliquez pour écouter à nouveau",
+    "activeTitle": "Écrivez la traduction en allemand",
+    "activePlaceholder": "Entrez le mot allemand...",
+    "grammarTitle": "Bloc de grammaire (Théorie)",
+    "grammarSubtitle": "Étudiez la structure de la phrase et ses composants grammaticaux avant de commencer la pratique :",
+    "grammarPracticeTitle": "Pratique de la grammaire (Construction de phrases)",
+    "grammarWorkspaceHeader": "Votre réponse (cliquez sur un bloc pour le supprimer) :",
+    "grammarWorkspacePlaceholder": "Cliquez sur les blocs ci-dessous pour construire la phrase...",
+    "grammarBankHeader": "Blocs disponibles (cliquez pour ajouter) :",
+    "grammarBankAllAssembled": "Tous les blocs ont été déplacés vers la zone de travail.",
+    "grammarBankEmpty": "Aucun bloc disponible.",
+    "grammarSuccess": "Excellent ! La phrase est correctement assemblée.",
+    "grammarError": "Ordre des mots incorrect. Réessayez !",
+    "articleTitle": "Déclinaison des articles en contexte",
+    "articleSubtitle": "Choisissez l'article correct pour remplir le vide :",
+    "articleCorrectExplanation": "Correct",
+    "completedTitle": "Module terminé",
+    "completedSubtitle": "Félicitations ! Vous avez réussi tous les blocs théoriques et pratiques de cette leçon.",
+    "completedButton": "Recommencer",
+    "wordsLearned": "Mots appris",
+    "wordsRemaining": "Restant dans la file d'attente",
+    "sentencesDone": "Phrases complétées",
+    "activeCorrect": "Excellent ! Tout est correct",
+    "activeIncorrect": "Incorrect. L'orthographe correcte est"
+  }
+}

@@ -3,6 +3,9 @@
 import React, { useState, useRef, useEffect } from "react";
 import moduleData from "@/data/m_de_a2_einheit1.json";
 import AudioButton from "./AudioButton";
+import { useLocale } from "@/context/LocaleContext";
+import ruDict from "@/dictionaries/ru.json";
+import frDict from "@/dictionaries/fr.json";
 
 // Определение перечисления для состояний конечного автомата
 export enum TrainerState {
@@ -20,7 +23,7 @@ interface VocabularyItem {
   id: string;
   target_clean: string;
   plural_form?: string;
-  native: string;
+  native: { ru: string; fr: string };
   secondary_info?: string;
   tags?: string[];
   drills?: string[];
@@ -29,7 +32,7 @@ interface VocabularyItem {
 interface GrammarItem {
   id: string;
   target_sentence_clean: string;
-  native: string;
+  native: { ru: string; fr: string };
   sentence_blocks?: string[];
   tags?: string[];
   drills?: string[];
@@ -40,7 +43,7 @@ interface ArticleDrillItem {
   sentence_before: string;
   sentence_after: string;
   correct_answer: string;
-  explanation: string;
+  explanation: { ru: string; fr: string };
   options: string[];
 }
 
@@ -60,6 +63,8 @@ const PluralIcon = ({ className = "text-gray-400" }: { className?: string }) => 
 );
 
 export default function TrainerBase() {
+  const { nativeLocale, uiLocale } = useLocale();
+  const dict = uiLocale === "ru" ? ruDict : frDict;
   const [currentState, setCurrentState] = useState<TrainerState>(
     TrainerState.THEORY_VOCAB
   );
@@ -535,10 +540,10 @@ export default function TrainerBase() {
                 <div className="space-y-6">
                   <div>
                     <h2 className="text-lg font-semibold text-gray-900 mb-2">
-                      Изучение слов (Теория)
+                      {dict.trainer.title}
                     </h2>
                     <p className="text-sm text-gray-600">
-                      Ознакомьтесь со словами, их формами и значениями:
+                      {dict.trainer.subtitle}
                     </p>
                   </div>
 
@@ -609,7 +614,7 @@ export default function TrainerBase() {
 
                           {/* Перевод */}
                           <div className={`text-sm ${textNativeClass}`}>
-                            {item.native}
+                            {item.native[nativeLocale]}
                           </div>
                         </div>
                       );
@@ -619,9 +624,9 @@ export default function TrainerBase() {
                   <div className="pt-4 border-t border-gray-300 flex justify-end">
                     <button
                       onClick={() => transitionTo(TrainerState.DRILL_PASSIVE)}
-                      className="w-full sm:w-auto px-6 py-2.5 bg-yellow-400 hover:bg-yellow-500 text-gray-955 text-sm font-bold rounded shadow transition-colors focus:outline-none focus:ring-2 focus:ring-yellow-500"
+                      className="w-full sm:w-auto px-6 py-2.5 bg-yellow-400 hover:bg-yellow-500 text-gray-955 text-sm font-bold rounded shadow transition-colors focus:outline-none focus:ring-2 focus:ring-yellow-500 cursor-pointer"
                     >
-                      Понятно
+                      {dict.buttons.understand}
                     </button>
                   </div>
                 </div>
@@ -639,11 +644,15 @@ export default function TrainerBase() {
                     <div className="flex justify-between items-center mb-2">
                       <h2 className="text-xs font-bold text-yellow-600 tracking-wide uppercase">
                         {drillSubStage === 1
-                          ? "Этап 1: Распознавание (DE ➔ RU)"
-                          : "Этап 2: Воспроизведение (RU ➔ DE)"}
+                          ? (uiLocale === "ru" 
+                              ? `Этап 1: Распознавание (DE ➔ ${nativeLocale.toUpperCase()})` 
+                              : `Étape 1 : Reconnaissance (DE ➔ ${nativeLocale.toUpperCase()})`)
+                          : (uiLocale === "ru" 
+                              ? `Этап 2: Воспроизведение (${nativeLocale.toUpperCase()} ➔ DE)` 
+                              : `Étape 2 : Production (${nativeLocale.toUpperCase()} ➔ DE)`)}
                       </h2>
                       <span className="text-xs font-semibold bg-gray-300 text-gray-800 px-2 py-0.5 rounded">
-                        Шаг {drillSubStage} из 2
+                        {uiLocale === "ru" ? `Шаг ${drillSubStage} из 2` : `Étape ${drillSubStage} de 2`}
                       </span>
                     </div>
                     <div className="text-center py-6 space-y-2">
@@ -651,7 +660,7 @@ export default function TrainerBase() {
                         <span className="text-3xl font-extrabold text-gray-900">
                           {drillSubStage === 1
                             ? currentWordPassive.target_clean
-                            : currentWordPassive.native}
+                            : currentWordPassive.native[nativeLocale]}
                         </span>
                         {drillSubStage === 1 && (
                           <AudioButton id={currentWordPassive.id} autoPlay={false} />
@@ -693,7 +702,7 @@ export default function TrainerBase() {
                             onClick={() => handleOptionClick(option)}
                             className={`w-full p-4 rounded-md border text-center text-sm font-medium transition-all focus:outline-none ${btnClass}`}
                           >
-                            {option.native}
+                            {option.native[nativeLocale]}
                           </button>
                         );
                       } else {
@@ -781,9 +790,9 @@ export default function TrainerBase() {
                     <div className="flex justify-center pt-2">
                       <button
                         onClick={() => handleNextWord(false)}
-                        className="w-full sm:w-auto px-6 py-2.5 bg-yellow-400 hover:bg-yellow-500 text-gray-955 text-sm font-bold rounded shadow transition-colors focus:outline-none focus:ring-2 focus:ring-yellow-500"
+                        className="w-full sm:w-auto px-6 py-2.5 bg-yellow-400 hover:bg-yellow-500 text-gray-955 text-sm font-bold rounded shadow transition-colors focus:outline-none focus:ring-2 focus:ring-yellow-500 cursor-pointer"
                       >
-                        Далее
+                        {dict.buttons.next}
                       </button>
                     </div>
                   )}
@@ -791,8 +800,8 @@ export default function TrainerBase() {
                   {/* Прогресс-бар внизу страницы */}
                   <div className="space-y-2 pt-6">
                     <div className="flex justify-between text-xs text-gray-600 font-medium">
-                      <span>Изучено слов: {completedCount} из {vocabulary.length}</span>
-                      <span>Осталось в очереди: {drillQueue.length}</span>
+                      <span>{dict.trainer.wordsLearned}: {completedCount} {uiLocale === "ru" ? "из" : "de"} {vocabulary.length}</span>
+                      <span>{dict.trainer.wordsRemaining}: {drillQueue.length}</span>
                     </div>
                     <div className="w-full bg-gray-300 h-2.5 rounded-full overflow-hidden">
                       <div
@@ -814,16 +823,16 @@ export default function TrainerBase() {
                   <div>
                     <div className="flex justify-between items-center mb-2">
                       <h2 className="text-xs font-bold text-yellow-600 tracking-wide uppercase">
-                        Аудирование: Распознавание на слух (DE ➔ RU)
+                        {dict.trainer.listenTitle} (DE ➔ {nativeLocale.toUpperCase()})
                       </h2>
                       <span className="text-xs font-semibold bg-gray-300 text-gray-800 px-2 py-0.5 rounded">
-                        Прослушайте слово
+                        {dict.trainer.listenInstruction}
                       </span>
                     </div>
                     {/* Зона вопроса: Крупная, визуально акцентированная кнопка AudioButton */}
                     <div className="flex flex-col items-center justify-center py-8 space-y-4">
                       <AudioButton id={currentWordListen.id} autoPlay={true} size="lg" />
-                      <span className="text-sm text-gray-500 italic">Нажмите, чтобы прослушать еще раз</span>
+                      <span className="text-sm text-gray-500 italic">{dict.trainer.listenHint}</span>
                     </div>
                   </div>
 
@@ -855,7 +864,7 @@ export default function TrainerBase() {
                             !listenIsAnswered ? "cursor-pointer" : ""
                           } ${btnClass}`}
                         >
-                          {option.native}
+                          {option.native[nativeLocale]}
                         </button>
                       );
                     })}
@@ -871,7 +880,7 @@ export default function TrainerBase() {
                         }}
                         className="w-full sm:w-auto px-8 py-2.5 bg-yellow-400 hover:bg-yellow-500 text-gray-955 text-sm font-bold rounded shadow transition-colors focus:outline-none focus:ring-2 focus:ring-yellow-500 cursor-pointer"
                       >
-                        Далее
+                        {dict.buttons.next}
                       </button>
                     </div>
                   )}
@@ -879,8 +888,8 @@ export default function TrainerBase() {
                   {/* Прогресс-бар внизу страницы */}
                   <div className="space-y-2 pt-6">
                     <div className="flex justify-between text-xs text-gray-600 font-medium">
-                      <span>Изучено слов: {listenCompletedCount} из {vocabulary.length}</span>
-                      <span>Осталось в очереди: {listenQueue.length}</span>
+                      <span>{dict.trainer.wordsLearned}: {listenCompletedCount} {uiLocale === "ru" ? "из" : "de"} {vocabulary.length}</span>
+                      <span>{dict.trainer.wordsRemaining}: {listenQueue.length}</span>
                     </div>
                     <div className="w-full bg-gray-350 h-2.5 rounded-full overflow-hidden">
                       <div
@@ -915,10 +924,10 @@ export default function TrainerBase() {
                 <div className="space-y-6 max-w-xl mx-auto py-4">
                   <div className="text-center space-y-2">
                     <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">
-                      Напишите перевод на немецкий
+                      {dict.trainer.activeTitle}
                     </h2>
                     <div className="text-3xl font-extrabold text-gray-900 py-4">
-                      {currentWordActive.native}
+                      {currentWordActive.native[nativeLocale]}
                     </div>
                   </div>
 
@@ -931,7 +940,7 @@ export default function TrainerBase() {
                         disabled={activeIsAnswered}
                         value={activeInput}
                         onChange={(e) => setActiveInput(e.target.value)}
-                        placeholder="Введите немецкое слово..."
+                        placeholder={dict.trainer.activePlaceholder}
                         className={inputClass}
                         autoComplete="off"
                         autoCapitalize="off"
@@ -962,7 +971,7 @@ export default function TrainerBase() {
                         disabled={!activeInput.trim()}
                         className="w-full py-2.5 bg-yellow-400 hover:bg-yellow-500 disabled:opacity-50 text-gray-955 text-sm font-bold rounded shadow transition-colors focus:outline-none focus:ring-2 focus:ring-yellow-500 cursor-pointer"
                       >
-                        Проверить
+                        {dict.buttons.check}
                       </button>
                     )}
                   </form>
@@ -973,7 +982,7 @@ export default function TrainerBase() {
                       {!activeIsCorrect ? (
                         <div className="p-4 bg-red-100 border border-red-200 rounded text-red-900 text-sm flex items-center justify-between gap-4">
                           <div className="space-y-1">
-                            <div>Неверно. Правильное написание:</div>
+                            <div>{dict.trainer.activeIncorrect}:</div>
                             <div className="font-mono font-extrabold text-base">
                               {currentWordActive.target_clean}
                             </div>
@@ -984,7 +993,7 @@ export default function TrainerBase() {
                         </div>
                       ) : (
                         <div className="p-4 bg-green-100 border border-green-200 rounded text-green-955 text-sm font-semibold flex items-center justify-between gap-4">
-                          <span>Отлично! Всё верно: <span className="font-bold">{currentWordActive.target_clean}</span></span>
+                          <span>{dict.trainer.activeCorrect}: <span className="font-bold">{currentWordActive.target_clean}</span></span>
                           <div className="flex-shrink-0">
                             <AudioButton id={currentWordActive.id} autoPlay={true} />
                           </div>
@@ -995,9 +1004,9 @@ export default function TrainerBase() {
                         <div className="flex justify-center">
                           <button
                             onClick={() => handleActiveNext(false)}
-                            className="w-full sm:w-auto px-6 py-2.5 bg-yellow-400 hover:bg-yellow-500 text-gray-955 text-sm font-bold rounded shadow transition-colors focus:outline-none focus:ring-2 focus:ring-yellow-500"
+                            className="w-full sm:w-auto px-6 py-2.5 bg-yellow-400 hover:bg-yellow-500 text-gray-955 text-sm font-bold rounded shadow transition-colors focus:outline-none focus:ring-2 focus:ring-yellow-500 cursor-pointer"
                           >
-                            Понятно
+                            {dict.buttons.understand}
                           </button>
                         </div>
                       )}
@@ -1007,8 +1016,8 @@ export default function TrainerBase() {
                   {/* Прогресс-бар активной тренировки */}
                   <div className="space-y-2 pt-6 border-t border-gray-300">
                     <div className="flex justify-between text-xs text-gray-600 font-medium">
-                      <span>Верно введено: {activeCompletedCount} из {vocabulary.length}</span>
-                      <span>В очереди: {activeQueue.length}</span>
+                      <span>{dict.trainer.wordsLearned}: {activeCompletedCount} {uiLocale === "ru" ? "из" : "de"} {vocabulary.length}</span>
+                      <span>{dict.trainer.wordsRemaining}: {activeQueue.length}</span>
                     </div>
                     <div className="w-full bg-gray-300 h-2.5 rounded-full overflow-hidden">
                       <div
@@ -1025,10 +1034,10 @@ export default function TrainerBase() {
                 <div className="space-y-6">
                   <div>
                     <h2 className="text-lg font-semibold text-gray-900 mb-2">
-                      Грамматический блок (Теория)
+                      {dict.trainer.grammarTitle}
                     </h2>
                     <p className="text-sm text-gray-600">
-                      Изучите структуру предложения и его грамматические составляющие перед началом практики:
+                      {dict.trainer.grammarSubtitle}
                     </p>
                   </div>
 
@@ -1076,7 +1085,7 @@ export default function TrainerBase() {
 
                         {/* Перевод предложения */}
                         <div className="text-sm text-gray-700 pt-1">
-                          {item.native}
+                          {item.native[nativeLocale]}
                         </div>
                       </div>
                     ))}
@@ -1087,7 +1096,7 @@ export default function TrainerBase() {
                       onClick={() => transitionTo(TrainerState.DRILL_ARTICLE_DECLENSION)}
                       className="w-full sm:w-auto px-6 py-2.5 bg-yellow-400 hover:bg-yellow-500 text-gray-955 text-sm font-bold rounded shadow transition-colors focus:outline-none focus:ring-2 focus:ring-yellow-500 cursor-pointer"
                     >
-                      Перейти к практике
+                      {dict.buttons.goToPractice}
                     </button>
                   </div>
                 </div>
@@ -1103,10 +1112,10 @@ export default function TrainerBase() {
                 <div className="space-y-8 max-w-xl mx-auto py-4">
                   <div className="text-center space-y-2">
                     <h2 className="text-xs font-bold text-yellow-600 tracking-wide uppercase">
-                      Склонение артиклей в контексте
+                      {dict.trainer.articleTitle}
                     </h2>
                     <p className="text-sm text-gray-500">
-                      Выберите правильный артикль для заполнения пропуска:
+                      {dict.trainer.articleSubtitle}
                     </p>
                   </div>
 
@@ -1135,11 +1144,11 @@ export default function TrainerBase() {
                         className="px-4 py-3 bg-green-50 border border-green-200 text-green-900 text-sm font-semibold flex items-center gap-2"
                         style={{ borderRadius: "4px" }}
                       >
-                        <svg className="w-5 h-5 text-green-700 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2050/svg">
+                        <svg className="w-5 h-5 text-green-700 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
                         <span>
-                          Правильно: <span className="font-bold">{currentArticleDrill.explanation}</span>
+                          {dict.trainer.articleCorrectExplanation}: <span className="font-bold">{currentArticleDrill.explanation[nativeLocale]}</span>
                         </span>
                       </div>
                     )}
@@ -1183,7 +1192,7 @@ export default function TrainerBase() {
                         onClick={handleArticleNext}
                         className="w-full sm:w-auto px-8 py-2.5 bg-yellow-400 hover:bg-yellow-500 text-gray-955 text-sm font-bold rounded shadow transition-colors focus:outline-none focus:ring-2 focus:ring-yellow-500 cursor-pointer"
                       >
-                        Далее
+                        {dict.buttons.next}
                       </button>
                     </div>
                   )}
@@ -1191,8 +1200,8 @@ export default function TrainerBase() {
                   {/* Прогресс-бар */}
                   <div className="space-y-2 pt-6 border-t border-gray-300">
                     <div className="flex justify-between text-xs text-gray-650 font-medium">
-                      <span>Верно: {articleCompletedCount} из {totalArticlesCount} предложений</span>
-                      <span>Осталось: {articleQueue.length}</span>
+                      <span>{uiLocale === "ru" ? "Выполнено предложений" : "Phrases complétées"}: {articleCompletedCount} {uiLocale === "ru" ? "из" : "de"} {totalArticlesCount}</span>
+                      <span>{dict.trainer.wordsRemaining}: {articleQueue.length}</span>
                     </div>
                     <div className="w-full bg-gray-300 h-2.5 rounded-full overflow-hidden">
                       <div
@@ -1213,20 +1222,20 @@ export default function TrainerBase() {
                 <div className="space-y-6 py-2">
                   <div className="text-center space-y-2">
                     <h2 className="text-xs font-bold text-yellow-600 tracking-wide uppercase">
-                      Практика грамматики (Сборка предложений)
+                      {dict.trainer.grammarPracticeTitle}
                     </h2>
                     <div
                       className="text-lg font-bold text-gray-900 px-4 py-3 bg-white border border-gray-300 shadow-sm"
                       style={{ borderRadius: "4px" }}
                     >
-                      {currentGrammar.native}
+                      {currentGrammar.native[nativeLocale]}
                     </div>
                   </div>
 
                   {/* Рабочая область сборки предложения */}
                   <div className="space-y-2 text-left">
                     <div className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                      Ваш ответ (нажмите на блок для удаления):
+                      {dict.trainer.grammarWorkspaceHeader}
                     </div>
                     <div
                       className={`min-h-[70px] p-4 bg-gray-50 border-2 border-dashed flex flex-wrap gap-2 items-center transition-all ${
@@ -1240,7 +1249,7 @@ export default function TrainerBase() {
                     >
                       {assembledBlocks.length === 0 ? (
                         <span className="text-sm text-gray-400 italic">
-                          Кликайте по блокам ниже, чтобы собрать предложение...
+                          {dict.trainer.grammarWorkspacePlaceholder}
                         </span>
                       ) : (
                         assembledBlocks.map((block) => (
@@ -1262,7 +1271,7 @@ export default function TrainerBase() {
                   {/* Банк доступных блоков */}
                   <div className="space-y-2 text-left">
                     <div className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                      Доступные блоки (нажмите для добавления):
+                      {dict.trainer.grammarBankHeader}
                     </div>
                     <div
                       className="p-4 bg-white border border-gray-300 rounded flex flex-wrap gap-2 min-h-[70px] items-center"
@@ -1270,11 +1279,11 @@ export default function TrainerBase() {
                     >
                       {grammarBank.length === 0 && assembledBlocks.length > 0 ? (
                         <span className="text-sm text-gray-400 italic">
-                          Все блоки перенесены в рабочую область.
+                          {dict.trainer.grammarBankAllAssembled}
                         </span>
                       ) : grammarBank.length === 0 ? (
                         <span className="text-sm text-gray-400 italic">
-                          Нет доступных блоков.
+                          {dict.trainer.grammarBankEmpty}
                         </span>
                       ) : (
                         grammarBank.map((block) => (
@@ -1309,14 +1318,14 @@ export default function TrainerBase() {
                             <svg className="w-5 h-5 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
                             </svg>
-                            <span>Отлично! Предложение собрано верно.</span>
+                            <span>{dict.trainer.grammarSuccess}</span>
                           </>
                         ) : (
                           <>
                             <svg className="w-5 h-5 text-red-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M6 18L18 6M6 6l12 12" />
                             </svg>
-                            <span>Неверный порядок слов. Попробуйте еще раз!</span>
+                            <span>{dict.trainer.grammarError}</span>
                           </>
                         )}
                       </div>
@@ -1329,7 +1338,7 @@ export default function TrainerBase() {
                           className="w-full sm:w-auto px-6 py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-800 text-sm font-bold rounded shadow transition-colors cursor-pointer"
                           style={{ borderRadius: "4px" }}
                         >
-                          Сбросить
+                          {dict.buttons.reset}
                         </button>
                       )}
 
@@ -1340,7 +1349,7 @@ export default function TrainerBase() {
                           className="w-full sm:w-auto px-6 py-2.5 bg-yellow-400 hover:bg-yellow-500 disabled:opacity-50 disabled:cursor-not-allowed text-gray-955 text-sm font-bold rounded shadow transition-colors cursor-pointer"
                           style={{ borderRadius: "4px" }}
                         >
-                          Проверить
+                          {dict.buttons.check}
                         </button>
                       )}
 
@@ -1350,7 +1359,7 @@ export default function TrainerBase() {
                           className="w-full sm:w-auto px-8 py-2.5 bg-yellow-400 hover:bg-yellow-500 text-gray-955 text-sm font-bold rounded shadow transition-colors cursor-pointer"
                           style={{ borderRadius: "4px" }}
                         >
-                          Далее
+                          {dict.buttons.next}
                         </button>
                       )}
                     </div>
@@ -1359,8 +1368,8 @@ export default function TrainerBase() {
                   {/* Прогресс-бар внизу страницы */}
                   <div className="space-y-2 pt-6 border-t border-gray-300 text-left">
                     <div className="flex justify-between text-xs text-gray-600 font-medium">
-                      <span>Выполнено: {grammarCompletedCount} из {grammar.length} предложений</span>
-                      <span>В очереди: {grammarQueue.length}</span>
+                      <span>{dict.trainer.sentencesDone}: {grammarCompletedCount} {uiLocale === "ru" ? "из" : "de"} {grammar.length}</span>
+                      <span>{dict.trainer.wordsRemaining}: {grammarQueue.length}</span>
                     </div>
                     <div className="w-full bg-gray-300 h-2.5 rounded-full overflow-hidden">
                       <div
@@ -1394,19 +1403,19 @@ export default function TrainerBase() {
 
                   <div className="space-y-2">
                     <h2 className="text-2xl font-extrabold text-gray-900">
-                      Модуль завершен
+                      {dict.trainer.completedTitle}
                     </h2>
                     <p className="text-sm text-gray-600 max-w-sm mx-auto">
-                      Поздравляем! Вы успешно прошли все теоретические и практические блоки данного урока.
+                      {dict.trainer.completedSubtitle}
                     </p>
                   </div>
 
                   <div className="pt-4 flex justify-center">
                     <button
                       onClick={handleReset}
-                      className="w-full sm:w-auto px-6 py-2.5 bg-yellow-400 hover:bg-yellow-500 text-gray-955 text-sm font-bold rounded shadow transition-colors focus:outline-none focus:ring-2 focus:ring-yellow-500"
+                      className="w-full sm:w-auto px-6 py-2.5 bg-yellow-400 hover:bg-yellow-500 text-gray-955 text-sm font-bold rounded shadow transition-colors focus:outline-none focus:ring-2 focus:ring-yellow-500 cursor-pointer"
                     >
-                      Начать заново
+                      {dict.buttons.startAgain}
                     </button>
                   </div>
                 </div>
@@ -1415,7 +1424,7 @@ export default function TrainerBase() {
             default:
               return (
                 <div className="text-center py-6 text-red-500">
-                  Неизвестное состояние тренажера.
+                  {uiLocale === "ru" ? "Неизвестное состояние тренажера." : "État de l'entraîneur inconnu."}
                 </div>
               );
           }
